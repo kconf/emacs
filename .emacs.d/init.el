@@ -13,9 +13,6 @@
 ;;; 2. 基础手感与内置功能（零依赖）
 (use-package emacs
   :ensure nil
-  :init
-  ;; 字体设置（按需取消注释并修改为你系统安装的等宽字体）
-  ;; (set-face-attribute 'default nil :font "JetBrains Mono" :height 140)
   :config
   (load-theme 'modus-vivendi-tinted t) ; 内置高质量暗色主题（亮色可用 modus-operandi）
   (global-display-line-numbers-mode 1)
@@ -95,6 +92,7 @@
     "."   '(find-file :which-key "查找文件")
     ","   '(consult-buffer :which-key "切换 Buffer")
     "/"   '(consult-ripgrep :which-key "全局搜索 (rg)")
+    "q q" '(save-buffers-kill-terminal :which-key "退出 Emacs")
     ;; 文件与窗口
     "f s" '(save-buffer :which-key "保存文件")
     "f r" '(consult-recent-file :which-key "最近文件")
