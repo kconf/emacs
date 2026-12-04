@@ -92,11 +92,11 @@
 
   (my/leader-keys
     "SPC" '(execute-extended-command :which-key "M-x")
-    "."   '(find-file :which-key "查找文件")
-    ","   '(consult-buffer :which-key "切换 Buffer")
+    "b b"   '(consult-buffer :which-key "切换 Buffer")
     "/"   '(consult-ripgrep :which-key "全局搜索 (rg)")
     "q q" '(save-buffers-kill-terminal :which-key "退出 Emacs")
     ;; 文件与窗口
+    "f f" '(find-file :which-key "查找文件")
     "f s" '(save-buffer :which-key "保存文件")
     "f r" '(consult-recent-file :which-key "最近文件")
     "w v" '(split-window-right :which-key "左右分屏")
