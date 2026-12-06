@@ -46,7 +46,18 @@
   (add-hook 'emacs-startup-hook
             (lambda () (setq gc-cons-threshold (* 2 1000 1000)))))
 
-;;; 3. Vim 键位体系 (Evil + SPC 空格引导 + 零依赖 jj 退出)
+;; 终端剪贴板由 xclip 自动选择系统后端。
+(use-package xclip
+  :config
+  (xclip-mode 1))
+
+;; 跨会话保存文件缓冲区的撤销历史。
+(use-package undo-fu-session
+  :pin nongnu
+  :config
+  (undo-fu-session-global-mode 1))
+
+;;; 3. Vim 键位体系 (Evil + SPC 空格引导 + jj 退出)
 (use-package evil
   :init
   (setq evil-want-integration t
@@ -56,26 +67,19 @@
   :config
   (evil-mode 1)
   ;; 让 ESC 键在各种提示框下都能干净退出
-  (define-key evil-normal-state-map [escape] 'keyboard-quit)
+  (define-key evil-normal-state-map [escape] 'keyboard-quit))
 
-  ;; 无阻塞式 jj 快速退出 Insert 模式（兼容 Corfu 补全弹窗，零外部依赖）
-  (defvar my/evil-jj-last-time 0)
-  (defvar my/evil-jj-last-buffer nil)
-  (defun my/evil-jj-exit-hook ()
-    (when (and (evil-insert-state-p)
-               (eq this-command 'self-insert-command)
-               (eq last-command-event ?j))
-      (let ((now (float-time)))
-        (if (and (eq (current-buffer) my/evil-jj-last-buffer)
-                 (< (- now my/evil-jj-last-time) 0.25)
-                 (eq (char-before (1- (point))) ?j))
-            (progn
-              (delete-char -2)
-              (evil-normal-state)
-              (setq my/evil-jj-last-time 0))
-          (setq my/evil-jj-last-time now
-                my/evil-jj-last-buffer (current-buffer))))))
-  (add-hook 'post-command-hook #'my/evil-jj-exit-hook))
+(use-package evil-escape
+  :after evil
+  :pin nongnu
+  :custom
+  (evil-escape-key-sequence "jj")
+  (evil-escape-delay 0.25)
+  (evil-escape-lighter nil)
+  :config
+  (add-hook 'evil-escape-inhibit-functions
+            (lambda () (not (evil-insert-state-p))))
+  (evil-escape-mode 1))
 
 (use-package evil-collection
   :after evil
@@ -181,8 +185,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(consult corfu eat evil evil-collection general magit marginalia
-             markdown-mode orderless quarto-mode vertico)))
+   '(consult corfu eat evil evil-collection evil-escape general magit
+             marginalia markdown-mode orderless quarto-mode undo-fu-session
+             vertico xclip)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
