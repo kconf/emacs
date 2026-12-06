@@ -18,6 +18,11 @@
   :ensure nil
   :config
   (load-theme 'modus-vivendi-tinted t) ; 内置高质量暗色主题（亮色可用 modus-operandi）
+  ;; Emacs 31 中关闭 xterm-kitty 的字符组合，避免 Emoji 字宽错位。
+  ;; TODO 升级到包含上游修复的 Emacs 版本后，移除下面的兼容设置。
+  ;; GNU Emacs #70000 https://lists.nongnu.org/archive/html/bug-gnu-emacs/2025-06/msg01637.html
+  (unless (boundp 'tty-display-emoji-force-wide)
+    (setq-default auto-composition-mode "xterm-kitty"))
   (global-display-line-numbers-mode 1)
   (setq display-line-numbers-type 'relative) ; Vim 党标配相对行号
   (global-hl-line-mode 1)
@@ -80,6 +85,11 @@
   (add-hook 'evil-escape-inhibit-functions
             (lambda () (not (evil-insert-state-p))))
   (evil-escape-mode 1))
+
+(use-package evil-surround
+  :after evil
+  :config
+  (global-evil-surround-mode 1))
 
 (use-package evil-collection
   :after evil
@@ -185,9 +195,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(consult corfu eat evil evil-collection evil-escape general magit
-             marginalia markdown-mode orderless quarto-mode undo-fu-session
-             vertico xclip)))
+   '(consult corfu eat evil evil-collection evil-escape evil-surround
+             general magit marginalia markdown-mode orderless quarto-mode
+             undo-fu-session vertico xclip)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
