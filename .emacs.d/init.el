@@ -106,7 +106,8 @@
 
   (my/leader-keys
     "SPC" '(execute-extended-command :which-key "M-x")
-    "b b"   '(consult-buffer :which-key "切换 Buffer")
+    "b b" '(consult-buffer :which-key "切换 Buffer")
+    "b d" '(kill-current-buffer :which-key "关闭当前 Buffer")
     "/"   '(consult-ripgrep :which-key "全局搜索 (rg)")
     "q q" '(save-buffers-kill-terminal :which-key "退出 Emacs")
     ;; 文件与窗口
