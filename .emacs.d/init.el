@@ -106,7 +106,7 @@
     "/"   '(consult-ripgrep :which-key "全局搜索 (rg)")
     "q q" '(save-buffers-kill-terminal :which-key "退出 Emacs")
     ;; 文件与窗口
-    "f f" '(find-file :which-key "查找文件")
+    "f f" '(affe-find :which-key "模糊查找文件")
     "f s" '(save-buffer :which-key "保存文件")
     "f r" '(consult-recent-file :which-key "最近文件")
     "w v" '(split-window-right :which-key "左右分屏")
@@ -140,6 +140,9 @@
   :init (marginalia-mode 1))
 
 (use-package consult)
+
+(use-package affe
+  :commands affe-find)
 
 (use-package corfu
   :custom
@@ -196,7 +199,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(consult corfu eat evil evil-collection evil-escape evil-surround
+   '(affe consult corfu eat evil evil-collection evil-escape evil-surround
              general magit marginalia markdown-mode orderless quarto-mode
              undo-fu-session vertico xclip zig-mode)))
 (custom-set-faces
