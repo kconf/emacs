@@ -124,7 +124,8 @@
     "c f" '(eglot-format :which-key "格式化代码")
     "c d" '(eldoc-doc-buffer :which-key "查看文档")
     ;; 终端
-    "t t" '(eat :which-key "打开终端")))
+    "t t" '(eat :which-key "打开终端")
+    "z z" '(suspend-frame :which-key "挂起")))
 
 ;;; 4. 现代极简补全套件 (Vertico + Orderless + Marginalia + Consult + Corfu)
 (use-package vertico
