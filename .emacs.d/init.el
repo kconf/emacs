@@ -18,11 +18,6 @@
   :ensure nil
   :config
   (load-theme 'modus-vivendi-tinted t) ; 内置高质量暗色主题（亮色可用 modus-operandi）
-  ;; Emacs 31 中关闭 xterm-kitty 的字符组合，避免 Emoji 字宽错位。
-  ;; TODO 升级到包含上游修复的 Emacs 版本后，移除下面的兼容设置。
-  ;; GNU Emacs #70000 https://lists.nongnu.org/archive/html/bug-gnu-emacs/2025-06/msg01637.html
-  (unless (boundp 'tty-display-emoji-force-wide)
-    (setq-default auto-composition-mode "xterm-kitty"))
   (global-display-line-numbers-mode 1)
   (setq display-line-numbers-type 'relative) ; Vim 党标配相对行号
   (global-hl-line-mode 1)
@@ -162,13 +157,17 @@
   (treesit-auto-install-grammar 'always)
   (treesit-enabled-modes t))
 
+(use-package zig-mode
+  :mode ("\\.\\(?:zig\\|zon\\)\\'" . zig-mode))
+
 (use-package eglot
   :ensure nil
   :hook ((python-base-mode
           c-mode c++-mode c-ts-mode c++-ts-mode
           js-base-mode typescript-ts-base-mode
           rust-mode rust-ts-mode
-          go-mode go-ts-mode) . eglot-ensure)
+          go-mode go-ts-mode
+          zig-mode) . eglot-ensure)
   :custom
   (eglot-autoshutdown t)         ; 关闭最后一个相关文件时自动关闭 LSP
   (eglot-events-buffer-size 0))  ; 禁用事件日志以提升性能
@@ -198,7 +197,7 @@
  '(package-selected-packages
    '(consult corfu eat evil evil-collection evil-escape evil-surround
              general magit marginalia markdown-mode orderless quarto-mode
-             undo-fu-session vertico xclip)))
+             undo-fu-session vertico xclip zig-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
