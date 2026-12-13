@@ -124,7 +124,7 @@
     "c f" '(eglot-format :which-key "格式化代码")
     "c d" '(eldoc-doc-buffer :which-key "查看文档")
     ;; 终端
-    "t t" '(eat :which-key "打开终端")
+    "t t" '(my/toggle-terminal :which-key "显示或隐藏终端")
     "z z" '(suspend-frame :which-key "挂起")))
 
 ;;; 4. 现代极简补全套件 (Vertico + Orderless + Marginalia + Consult + Corfu)
@@ -185,14 +185,29 @@
 (use-package quarto-mode
   :mode ("\\.qmd\\'" . poly-quarto-mode))
 
-;;; 7. Git 与轻量内置终端
+;;; 7. Git 与终端
 (use-package magit
   :commands magit-status)
 
 (use-package eat
-  :commands eat
+  :commands eat eat-other-window
+  :bind (("<f12>" . my/toggle-terminal)
+         :map eat-char-mode-map
+         ("<f12>" . my/toggle-terminal))
   :custom
-  (eat-kill-buffer-on-exit t))
+  (eat-kill-buffer-on-exit t)
+  :init
+  (defun my/toggle-terminal ()
+    "Show or hide Eat in a bottom window of the current frame."
+    (interactive)
+    (require 'eat)
+    (if-let* ((window (get-buffer-window eat-buffer-name)))
+        (quit-window nil window)
+      (let ((display-buffer-overriding-action
+             '((display-buffer-in-side-window)
+               (side . bottom)
+               (window-height . 0.3))))
+        (eat-other-window)))))
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
