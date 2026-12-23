@@ -91,6 +91,39 @@
   :config
   (evil-collection-init))
 
+;;; Tree-sitter 文本对象（基于内置 treesit）
+(use-package evil-textobj-tree-sitter
+  :after evil
+  :config
+  ;; 函数: vaf / yaf / daf / cif ... 与 vif / yif / dif ...
+  (define-key evil-outer-text-objects-map "f"
+              (evil-textobj-tree-sitter-get-textobj "function.outer"))
+  (define-key evil-inner-text-objects-map "f"
+              (evil-textobj-tree-sitter-get-textobj "function.inner"))
+  ;; 参数/实参: vaa / yaa / daa ... 与 via / yia / dia ...
+  (define-key evil-outer-text-objects-map "a"
+              (evil-textobj-tree-sitter-get-textobj "parameter.outer"))
+  (define-key evil-inner-text-objects-map "a"
+              (evil-textobj-tree-sitter-get-textobj "parameter.inner"))
+  ;; 类/结构体: vac / yac ... 与 vic / yic ...
+  (define-key evil-outer-text-objects-map "c"
+              (evil-textobj-tree-sitter-get-textobj "class.outer"))
+  (define-key evil-inner-text-objects-map "c"
+              (evil-textobj-tree-sitter-get-textobj "class.inner"))
+  ;; 在函数之间跳转: ]f / [f 到下一个/上一个函数开头, ]F / [F 到结尾
+  (define-key evil-normal-state-map (kbd "]f")
+              (lambda () (interactive)
+                (evil-textobj-tree-sitter-goto-textobj "function.outer")))
+  (define-key evil-normal-state-map (kbd "[f")
+              (lambda () (interactive)
+                (evil-textobj-tree-sitter-goto-textobj "function.outer" t)))
+  (define-key evil-normal-state-map (kbd "]F")
+              (lambda () (interactive)
+                (evil-textobj-tree-sitter-goto-textobj "function.outer" nil t)))
+  (define-key evil-normal-state-map (kbd "[F")
+              (lambda () (interactive)
+                (evil-textobj-tree-sitter-goto-textobj "function.outer" t t))))
+
 (use-package general
   :after evil
   :config
@@ -215,8 +248,8 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(affe consult corfu eat evil evil-collection evil-escape evil-surround
-             general magit marginalia markdown-mode orderless quarto-mode
-             undo-fu-session vertico xclip zig-mode)))
+             evil-textobj-tree-sitter general magit marginalia markdown-mode
+             orderless quarto-mode undo-fu-session vertico xclip zig-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
